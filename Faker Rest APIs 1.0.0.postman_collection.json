@@ -1,0 +1,203 @@
+{
+	"info": {
+		"_postman_id": "336f8746-e7ff-4445-bcb6-0bbdc0117a15",
+		"name": "Faker Rest APIs 1.0.0",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "23851139",
+		"_collection_link": "https://blue-astronaut-542309.postman.co/workspace/Barbarosa2024~032f5ce7-9f96-40f9-9a24-b283cd018962/collection/23851139-336f8746-e7ff-4445-bcb6-0bbdc0117a15?action=share&source=collection_link&creator=23851139"
+	},
+	"item": [
+		{
+			"name": "Activities",
+			"item": [
+				{
+					"name": "GET Activities",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"console.log(\"Request Headers\")\r",
+									"pm.request.headers.add({key : \"Content-Type\", value : \"application/json\"})\r",
+									"\r",
+									"pm.request.headers.each(function(headers){\r",
+									"\r",
+									"console.log(headers.key +  \" : \" + headers.value)\r",
+									"})\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var Response = pm.response // Get the response body as JSON\r",
+									"// Validate on the status \r",
+									"pm.test(\"Validate on the status code \",function(){\r",
+									"pm.expect(Response.code).to.eql(200)\r",
+									"})\r",
+									"//Validate on the status \r",
+									"pm.test(\"Validate  on the status \" , function (){\r",
+									"pm.expect(Response.status).to.be.oneOf([\"OK\" , \"ok\" , \"Ok\"])\r",
+									"})\r",
+									"//**************************************************** */\r",
+									"// Validate on the response body and each compnent of the response body\r",
+									"// Component 1: id\r",
+									"pm.test(\"Validate on the response body for component 1 , id =1 \" , function(){\r",
+									"pm.expect(Response.json()[0].id).to.eql(1)}) ;\r",
+									"//******************************************* */\r",
+									"// Component 1: title\r",
+									"pm.test(\"Vaidate on the response Component 1: title Activity 1 \" , function(){\r",
+									"pm.expect(Response.json()[0].title).to.equal(\"Activity 1\")})\r",
+									"\r",
+									"\r",
+									"// Component 1: dueDate\r",
+									"// pm.test(\"Validate on the response Component 1: dueDate \" , function(){\r",
+									"// pm.expect(Response.json()[0].dueData).to.includes(\"2025-07-27\")})\r",
+									"\r",
+									"//-------------------------\r",
+									"//Validating on Component 1: Completed \r",
+									"pm.test(\"Completed is equal FALSE\" , function(){\r",
+									"pm.expect(Response.json()[0].completed).to.eql(false)})\r",
+									"\r",
+									"\r",
+									"\r",
+									"\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "",
+								"value": "",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"url": {
+							"raw": "https://fakerestapi.azurewebsites.net/api/v1/Activities",
+							"protocol": "https",
+							"host": [
+								"fakerestapi",
+								"azurewebsites",
+								"net"
+							],
+							"path": [
+								"api",
+								"v1",
+								"Activities"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "POST Activities",
+					"request": {
+						"method": "POST",
+						"header": []
+					},
+					"response": []
+				},
+				{
+					"name": "GET Activities with ID",
+					"request": {
+						"method": "GET",
+						"header": []
+					},
+					"response": []
+				},
+				{
+					"name": "PUT Activities",
+					"request": {
+						"method": "PUT",
+						"header": []
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Activities",
+					"request": {
+						"method": "DELETE",
+						"header": []
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Authors",
+			"item": [
+				{
+					"name": "GET Authors",
+					"request": {
+						"method": "GET",
+						"header": []
+					},
+					"response": []
+				},
+				{
+					"name": "Post Authors",
+					"request": {
+						"method": "POST",
+						"header": []
+					},
+					"response": []
+				},
+				{
+					"name": "Get Authors with  ID BOOK",
+					"request": {
+						"method": "GET",
+						"header": []
+					},
+					"response": []
+				},
+				{
+					"name": "Get Authors with ID",
+					"request": {
+						"method": "GET",
+						"header": []
+					},
+					"response": []
+				},
+				{
+					"name": "Put Authors with ID",
+					"request": {
+						"method": "PUT",
+						"header": []
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Authors with ID",
+					"request": {
+						"method": "GET",
+						"header": []
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Books",
+			"item": []
+		},
+		{
+			"name": "CoverPhotos",
+			"item": []
+		},
+		{
+			"name": "Users",
+			"item": []
+		}
+	]
+}
